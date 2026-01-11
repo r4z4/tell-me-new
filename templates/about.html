@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}About - Tell Me New{% endblock %}
+
+{% block content %}
+<h1>About Us</h1>
+<p>Tell Me New is a demonstration project showcasing modern Rust web development.</p>
+
+<h2>Our Technology Stack</h2>
+<p>We leverage cutting-edge technologies to deliver fast and reliable web experiences:</p>
+
+<ul style="margin-left: 2rem; margin-bottom: 1rem;">
+    <li><strong>Axum</strong> - A web framework built on top of Tokio and Hyper</li>
+    <li><strong>Askama</strong> - Type-safe, compiled Jinja-like templates</li>
+    <li><strong>HTMX</strong> - Modern interactivity without heavy JavaScript frameworks</li>
+    <li><strong>Rust</strong> - Performance, reliability, and memory safety</li>
+</ul>
+
+<h2>Why This Stack?</h2>
+<p>This combination offers:</p>
+<ul style="margin-left: 2rem;">
+    <li>Blazing fast performance</li>
+    <li>Type safety from backend to frontend</li>
+    <li>Minimal JavaScript for better load times</li>
+    <li>Easy to maintain and extend</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Tell Me New{% endblock %}
+
+{% block content %}
+<h1>Welcome to Tell Me New</h1>
+<p>This is a simple web application built with Axum, Askama, and HTMX.</p>
+
+<h2>Features</h2>
+<ul>
+    <li>Fast and modern Rust web framework (Axum)</li>
+    <li>Type-safe templating with Askama</li>
+    <li>Dynamic interactivity with HTMX</li>
+</ul>
+
+<h2>HTMX Demo</h2>
+<button
+    hx-get="/api/hello"
+    hx-swap="outerHTML"
+    style="padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+    Click me (HTMX demo - will need backend endpoint)
+</button>
+{% endblock %}

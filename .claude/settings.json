@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allowedTools": ["Read", "Write", "Bash(git *)"],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Write(./production.config.*)"]
+  },
+  "attribution": {
+    "commit": "r4z4",
+    "pr": "r4z4"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "aplay /usr/share/sounds/alsa/morse_x.wav"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "aplay /usr/share/sounds/alsa/gong.wav"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write(*.rs)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cargo fmt -- --file=\"$file\""
+          }
+        ]
+      }
+    ]
+  }
+}
