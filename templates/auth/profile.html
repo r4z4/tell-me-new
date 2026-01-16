@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Tell Me New{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <h1>Your Profile</h1>
+
+        {% if let Some(success) = success %}
+        <div class="alert alert-success">
+            {{ success }}
+        </div>
+        {% endif %}
+
+        {% if let Some(error) = error %}
+        <div class="alert alert-error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="profile-info">
+            <div class="info-row">
+                <span class="label">Email</span>
+                <span class="value">{{ user.email }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Email Verified</span>
+                <span class="value">
+                    {% if user.email_verified %}
+                    <span class="badge badge-success">Yes</span>
+                    {% else %}
+                    <span class="badge badge-warning">No</span>
+                    {% endif %}
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="label">Current Auth Method</span>
+                <span class="value">
+                    {% match user.auth_strategy %}
+                        {% when AuthStrategy::Password %}
+                        <span class="badge badge-primary">Password</span>
+                        {% when AuthStrategy::EmailCode %}
+                        <span class="badge badge-secondary">Email Code</span>
+                    {% endmatch %}
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="label">Member Since</span>
+                <span class="value">{{ user.created_at }}</span>
+            </div>
+        </div>
+
+        <hr>
+
+        <h2>Change Authentication Method</h2>
+        <p class="section-description">
+            Choose how you want to log in to your account.
+        </p>
+
+        <form method="post" action="/profile" class="auth-form" id="strategy-form">
+            <div class="form-group">
+                <div class="radio-group">
+                    <label class="radio-label {% if user.auth_strategy == AuthStrategy::Password %}selected{% endif %}">
+                        <input type="radio" name="strategy" value="password"
+                               {% if user.auth_strategy == AuthStrategy::Password %}checked{% endif %}
+                               onchange="togglePasswordFields(this.value === 'password')">
+                        <span>Password</span>
+                        <small>Traditional login with a password</small>
+                    </label>
+                    <label class="radio-label {% if user.auth_strategy == AuthStrategy::EmailCode %}selected{% endif %}">
+                        <input type="radio" name="strategy" value="email_code"
+                               {% if user.auth_strategy == AuthStrategy::EmailCode %}checked{% endif %}
+                               onchange="togglePasswordFields(this.value === 'password')">
+                        <span>Email Code</span>
+                        <small>Receive a code via email each time you log in</small>
+                    </label>
+                </div>
+            </div>
+
+            <div id="password-fields" {% if user.auth_strategy != AuthStrategy::Password %}class="hidden"{% endif %}>
+                <div class="form-group">
+                    <label for="password">New Password</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="At least 8 characters" minlength="8">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password"
+                           placeholder="Repeat your password">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+
+        <hr>
+
+        <div class="logout-section">
+            <a href="/logout" class="btn btn-secondary">Logout</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-container {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.profile-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+}
+
+.profile-card h1 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.profile-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.profile-info {
+    background: #f8f9fa;
+    border-radius: 4px;
+    padding: 1rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row .label {
+    font-weight: 500;
+    color: #555;
+}
+
+.info-row .value {
+    color: #333;
+}
+
+.badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.badge-success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-warning {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-primary {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.badge-secondary {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+hr {
+    margin: 1.5rem 0;
+    border: none;
+    border-top: 1px solid #e9ecef;
+}
+
+.auth-form {
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.radio-label {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.radio-label:has(input:checked),
+.radio-label.selected {
+    border-color: #007bff;
+    background-color: #f8f9ff;
+}
+
+.radio-label input {
+    position: absolute;
+    opacity: 0;
+}
+
+.radio-label span {
+    font-weight: 500;
+    color: #333;
+}
+
+.radio-label small {
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #545b62;
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.logout-section {
+    text-align: center;
+}
+
+#password-fields {
+    transition: opacity 0.3s;
+}
+
+#password-fields.hidden {
+    display: none;
+}
+</style>
+
+<script>
+function togglePasswordFields(show) {
+    const passwordFields = document.getElementById('password-fields');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirm_password');
+
+    if (show) {
+        passwordFields.classList.remove('hidden');
+    } else {
+        passwordFields.classList.add('hidden');
+        passwordInput.value = '';
+        confirmInput.value = '';
+    }
+}
+</script>
+{% endblock %}

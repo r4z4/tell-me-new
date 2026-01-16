@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Collaborative Rooms - Tell Me New{% endblock %}
+
+{% block content %}
+<h1>Collaborative Editing Rooms</h1>
+<p>Create or join a room to start collaborating in real-time using CRDTs.</p>
+
+<h2>Create New Room</h2>
+<form id="create-room-form" style="margin-bottom: 2rem;">
+    <input type="text" id="room-name" placeholder="Room name..."
+           style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; width: 300px;">
+    <button type="submit"
+            style="padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+        Create Room
+    </button>
+</form>
+
+<h2>Quick Join</h2>
+<p>Enter a room ID to join directly:</p>
+<form id="join-room-form">
+    <input type="text" id="room-id" placeholder="Room ID..."
+           style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; width: 300px;">
+    <button type="submit"
+            style="padding: 0.5rem 1rem; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">
+        Join Room
+    </button>
+</form>
+
+<script>
+document.getElementById('create-room-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('room-name').value.trim();
+    if (name) {
+        const roomId = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        window.location.href = '/editor/' + roomId;
+    }
+});
+
+document.getElementById('join-room-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const roomId = document.getElementById('room-id').value.trim();
+    if (roomId) {
+        window.location.href = '/editor/' + roomId;
+    }
+});
+</script>
+{% endblock %}

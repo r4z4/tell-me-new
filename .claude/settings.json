@@ -13,7 +13,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "aplay /usr/share/sounds/alsa/morse_x.wav"
+            "command": "if [[ $OSTYPE == darwin* ]]; then afplay /System/Library/Sounds/Funk.aiff; else aplay /usr/share/sounds/alsa/morse_x.wav; fi"
           }
         ]
       }
@@ -23,7 +23,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "aplay /usr/share/sounds/alsa/gong.wav"
+						"command": "if [[ $OSTYPE == darwin* ]]; then afplay /System/Library/Sounds/Funk.aiff; else aplay /usr/share/sounds/alsa/gong.wav; fi"
           }
         ]
       }
